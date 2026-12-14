@@ -1,3 +1,18 @@
+const stockholmMonth = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Stockholm",
+  month: "numeric",
+});
+
+function updateChristmasTheme(date) {
+  document.documentElement.classList.toggle(
+    "christmas",
+    stockholmMonth.format(date) === "12",
+  );
+}
+
+// Select the background before the browser renders the page.
+updateChristmasTheme(new Date());
+
 function handleWindowOnload() {
   // Set time and date where the timer should count from
   countUpFromTime("Oct 21, 2001 17:00:00", "countup1");
@@ -8,6 +23,7 @@ window.onload = handleWindowOnload;
 function countUpFromTime(countFrom, id) {
   const countFromDate = new Date(countFrom);
   const now = new Date();
+  updateChristmasTheme(now);
 
   // Validate date
   const isValidDate = !Number.isNaN(countFromDate.getTime());
