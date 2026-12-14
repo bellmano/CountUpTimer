@@ -1,5 +1,34 @@
 import countUpScript from "../src/script.js";
 
+describe("Christmas theme", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(document, "getElementById").mockReturnValue(createMockDOM());
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+    document.documentElement.classList.remove("christmas");
+  });
+
+  test.each([
+    ["2026-11-30T23:59:59+01:00", false],
+    ["2026-12-31T23:59:59+01:00", true],
+    ["2027-11-30T23:59:59+01:00", false],
+  ])(
+    "switches at Stockholm midnight after %s without reloading",
+    (time, active) => {
+      vi.setSystemTime(new Date(time));
+      window.onload();
+      const classes = document.documentElement.classList;
+      expect(classes.contains("christmas")).toBe(active);
+      vi.advanceTimersByTime(1000);
+      expect(classes.contains("christmas")).toBe(!active);
+    },
+  );
+});
+
 describe("Main Script Tests", () => {
   test("exports countUpFromTime for Node.js", () => {
     const exported = countUpScript;

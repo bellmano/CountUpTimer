@@ -17,6 +17,7 @@ body {
 }
 
 .background {
+  --background-image: url("../img/background.jpg");
   position: fixed;
   inset: 0;
   display: grid;
@@ -32,10 +33,52 @@ body {
   background-color: #07111f;
   background-image:
     linear-gradient(180deg, rgba(3, 12, 25, 0.28), rgba(3, 12, 25, 0.62)),
-    url("../img/background.jpg");
+    var(--background-image);
   background-repeat: no-repeat;
   background-position: 58% center;
   background-size: cover;
+}
+
+.christmas .background {
+  --background-image: url("../img/background-dec.jpg");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas .background::before,
+  .christmas .background::after {
+    content: "";
+    position: fixed;
+    inset: calc(-1 * var(--tile)) -60px 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 8% 26%, white 1px, transparent 2px),
+      radial-gradient(circle at 31% 83%, white 1.5px, transparent 2.5px),
+      radial-gradient(circle at 46% 12%, white 1px, transparent 2px),
+      radial-gradient(circle at 62% 55%, white 2px, transparent 3px),
+      radial-gradient(circle at 87% 35%, white 1.5px, transparent 2.5px),
+      radial-gradient(circle at 92% 91%, white 1px, transparent 2px);
+    background-size: var(--tile) var(--tile);
+    --tile: 210px;
+    opacity: 0.45;
+    animation: snowfall 12s linear infinite;
+  }
+
+  .christmas .background::after {
+    --tile: 320px;
+    opacity: 0.8;
+    animation-duration: 8s;
+    animation-delay: -4s;
+  }
+
+  @keyframes snowfall {
+    50% {
+      transform: translate(60px, calc(var(--tile) / 2));
+    }
+    100% {
+      transform: translateY(var(--tile));
+    }
+  }
 }
 
 .timer-card {
